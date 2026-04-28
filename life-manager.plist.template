@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+    "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+    ┌─────────────────────────────────────────────────────┐
+    │  Life Manager — launchd plist TEMPLATE              │
+    │                                                     │
+    │  You do NOT need to edit this file manually.        │
+    │  Run  ./schedule.sh install  and it is generated    │
+    │  automatically with your username, paths, and       │
+    │  email filled in.                                   │
+    │                                                     │
+    │  If you prefer to set it up manually, replace every │
+    │  YOUR_* placeholder below with your own values.     │
+    └─────────────────────────────────────────────────────┘
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.YOUR_USERNAME.life-manager.daily</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>-l</string>
+        <string>-c</string>
+        <string>source /Users/YOUR_USERNAME/.zshrc 2>/dev/null; /usr/bin/python3 "/Users/YOUR_USERNAME/path/to/life_manager.py" --days 1 --all-notes --yes --email YOUR_EMAIL</string>
+    </array>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>HOME</key>
+        <string>/Users/YOUR_USERNAME</string>
+        <key>PATH</key>
+        <string>/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin</string>
+    </dict>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/YOUR_USERNAME/path/to/Life-Management-Tool</string>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>7</integer>    <!-- Change to your preferred hour (24h) -->
+        <key>Minute</key>
+        <integer>30</integer>   <!-- Change to your preferred minute -->
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/Users/YOUR_USERNAME/path/to/Life-Management-Tool/logs/life_manager.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/YOUR_USERNAME/path/to/Life-Management-Tool/logs/life_manager_error.log</string>
+
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>
